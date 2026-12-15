@@ -107,6 +107,12 @@ body.go .hin>:nth-child(2){animation-delay:.3s}body.go .hin>:nth-child(3){animat
 .ti>i{width:56px;height:56px;border-radius:50%;border:1px solid var(--gd2);color:var(--ol);display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:8px;background:rgba(255,255,255,.5);animation:glow 3s infinite}
 .ti b{font:600 .92rem var(--sans);letter-spacing:.14em;color:#6b7a3f}
 .ti span{font:600 1.5rem var(--serif);color:var(--old)}
+/* ---------- GALERÍA DE FOTOS (cada foto completa y con su propio espacio) ---------- */
+.gal{display:flex;flex-direction:column;gap:34px;margin-top:8px}
+.ph{margin:0;padding:10px;background:rgba(250,249,242,.7);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);border:1px solid rgba(201,169,106,.75);border-radius:22px;box-shadow:0 14px 36px rgba(61,69,43,.2)}
+.ph img{display:block;width:100%;height:auto;object-fit:contain;border-radius:14px;background:rgba(255,255,255,.35);min-height:140px}
+.ph:nth-child(odd){transform-origin:left center}
+.ph:nth-child(even){transform-origin:right center}
 /* dress */
 .dimg{display:block;width:100%;max-width:420px;margin:14px auto 4px;border-radius:18px;border:1px solid rgba(242,238,224,.5);box-shadow:0 10px 30px rgba(0,0,0,.25);background:rgba(255,255,255,.1);min-height:60px}
 .sw{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 12px;margin:16px 0 8px}
@@ -229,6 +235,28 @@ iframe.sp{width:100%;height:352px;border:0;border-radius:16px;background:rgba(0,
       <div id="cd"><span><b id="dd">00</b>DÍAS</span><span><b id="hh">00</b>HRS</span><span><b id="mm">00</b>MIN</span><span><b id="ss">00</b>SEG</span></div>
     </div>
     <button class="btn r" onclick="dlICS()"><svg class="i"><use href="#calico"/></svg>Agregar al calendario</button>
+    <svg class="wr b" viewBox="0 0 240 60" aria-hidden="true"><use href="#crown" width="240" height="60"/></svg>
+  </div>
+</div></section>
+
+<!-- GALERÍA DE FOTOS: assets/1.jpg ... assets/9.jpg (se muestran completas, sin recortes) -->
+<section class="sec"><div class="wrap">
+  <div class="card r">
+    <svg class="wr" viewBox="0 0 240 60" aria-hidden="true"><use href="#crown" width="240" height="60"/></svg>
+    <h2>Nuestra historia</h2>
+    <div class="orn r">✦</div>
+    <p class="lead r">Algunos de nuestros momentos favoritos, antes de empezar esta nueva etapa juntos.</p>
+    <div class="gal">
+      <figure class="ph r left"><img src="assets/1.jpg" alt="Perla y Ramiro, foto 1" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
+      <figure class="ph r right"><img src="assets/2.jpg" alt="Perla y Ramiro, foto 2" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
+      <figure class="ph r left"><img src="assets/3.jpg" alt="Perla y Ramiro, foto 3" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
+      <figure class="ph r right"><img src="assets/4.jpg" alt="Perla y Ramiro, foto 4" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
+      <figure class="ph r left"><img src="assets/5.jpg" alt="Perla y Ramiro, foto 5" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
+      <figure class="ph r right"><img src="assets/6.jpg" alt="Perla y Ramiro, foto 6" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
+      <figure class="ph r left"><img src="assets/7.jpg" alt="Perla y Ramiro, foto 7" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
+      <figure class="ph r right"><img src="assets/8.jpg" alt="Perla y Ramiro, foto 8" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
+      <figure class="ph r left"><img src="assets/9.jpg" alt="Perla y Ramiro, foto 9" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
+    </div>
     <svg class="wr b" viewBox="0 0 240 60" aria-hidden="true"><use href="#crown" width="240" height="60"/></svg>
   </div>
 </div></section>
