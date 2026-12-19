@@ -133,7 +133,8 @@ iframe.sp{width:100%;height:352px;border:0;border-radius:16px;background:rgba(0,
 .fg input:focus,.fg select:focus,.fg textarea:focus{border-bottom-color:var(--gd)}
 .ol .fg label{color:var(--cr)}.ol .fg textarea{color:var(--cr);border-bottom-color:rgba(242,238,224,.5)}.ol ::placeholder{color:rgba(242,238,224,.65)}
 #pase{display:none;padding-bottom:20px;margin-bottom:20px;border-bottom:1px dashed rgba(176,143,76,.7)}
-#pase h3{font:600 2rem var(--serif);margin:4px 0}
+#pase h3{font:600 2rem/1.15 var(--serif);margin:4px 0}
+#gD{font:600 .8rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#6b7a3f;margin-top:4px}
 .gr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid rgba(120,120,90,.25)}
 .gr span{flex:1;min-width:130px;font-size:1.2rem}
 .gr label{display:inline-flex;align-items:center;gap:8px;margin:0 0 0 14px;font:500 1.1rem var(--serif);text-transform:none;letter-spacing:0;cursor:pointer;color:var(--ink)}
@@ -226,7 +227,7 @@ iframe.sp{width:100%;height:352px;border:0;border-radius:16px;background:rgba(0,
     <svg class="wr b" viewBox="0 0 240 60" aria-hidden="true"><use href="#crown" width="240" height="60"/></svg>
   </div>
 
-  <figure class="ph solo r zoom"><img src="assets/2.jpg" alt="Perla y Ramiro, foto 2" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
+  <figure class="ph solo r zoom"><img src="assets/5.jpg" alt="Perla y Ramiro, foto 5" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
 
   <!-- FECHA -->
   <div class="card r">
@@ -245,10 +246,10 @@ iframe.sp{width:100%;height:352px;border:0;border-radius:16px;background:rgba(0,
     <button class="btn r" onclick="dlICS()"><svg class="i"><use href="#calico"/></svg>Agregar al calendario</button>
     <svg class="wr b" viewBox="0 0 240 60" aria-hidden="true"><use href="#crown" width="240" height="60"/></svg>
   </div>
-  <figure class="ph solo r zoom"><img src="assets/3.jpg" alt="Perla y Ramiro, foto 3" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
+  <figure class="ph solo r zoom"><img src="assets/6.jpg" alt="Perla y Ramiro, foto 6" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
 </div></section>
 
-<!-- NUESTRA HISTORIA: assets/4.jpg, 5.jpg y 6.jpg (el resto de fotos están repartidas por la invitación) -->
+<!-- NUESTRA HISTORIA: assets/4.jpg, 2.jpg y 3.jpg (el resto de fotos están repartidas por la invitación) -->
 <section class="sec"><div class="wrap">
   <div class="card r">
     <svg class="wr" viewBox="0 0 240 60" aria-hidden="true"><use href="#crown" width="240" height="60"/></svg>
@@ -257,8 +258,8 @@ iframe.sp{width:100%;height:352px;border:0;border-radius:16px;background:rgba(0,
     <p class="lead r">Algunos de nuestros momentos favoritos, antes de empezar esta nueva etapa juntos.</p>
     <div class="gal">
       <figure class="ph r left"><img src="assets/4.jpg" alt="Perla y Ramiro, foto 4" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
-      <figure class="ph r right"><img src="assets/5.jpg" alt="Perla y Ramiro, foto 5" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
-      <figure class="ph r left"><img src="assets/6.jpg" alt="Perla y Ramiro, foto 6" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
+      <figure class="ph r right"><img src="assets/2.jpg" alt="Perla y Ramiro, foto 2" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
+      <figure class="ph r left"><img src="assets/3.jpg" alt="Perla y Ramiro, foto 3" loading="lazy" decoding="async" onerror="this.closest('.ph').style.display='none'"></figure>
     </div>
     <svg class="wr b" viewBox="0 0 240 60" aria-hidden="true"><use href="#crown" width="240" height="60"/></svg>
   </div>
@@ -369,6 +370,7 @@ iframe.sp{width:100%;height:352px;border:0;border-radius:16px;background:rgba(0,
       <p class="kick" style="margin-top:14px">Pase personal</p>
       <h3 id="gN">Invitado</h3>
       <p>Lugares reservados: <b id="gP" style="color:#b08f4c;font-size:1.6rem"></b></p>
+      <p id="gD"></p>
       <p style="font-size:1rem;line-height:1.5;margin-top:12px;font-style:italic">Los lugares han sido reservados especialmente para cada invitado.<br><small>(Los boletos son únicos e intransferibles, gracias por su comprensión)</small></p>
     </div>
     <form onsubmit="return false" style="margin-top:22px">
@@ -417,9 +419,13 @@ iframe.sp{width:100%;height:352px;border:0;border-radius:16px;background:rgba(0,
 <script>
 // ===== CONFIGURACIÓN =====
 const telNovia="529131076648",telNovio="529383833656";
-const SCRIPT_URL=""; // <-- URL de la app web de Apps Script (termina en /exec)
+const SCRIPT_URL=""; // <-- (opcional) URL de la app web de Apps Script (termina en /exec) para guardar RSVP y deseos en Google Sheets
 const FECHA=new Date("2027-04-18T14:30:00-06:00").getTime();
 const $=id=>document.getElementById(id);
+
+// ===== PASES NOMINALES INVYTIA =====
+// Se activan con ?id=N en la URL. f = familia/invitado, n = integrantes, a = pases de adultos, k = pases de niños
+const GUESTS={"1":{"f":"Familia Cruz Sanchez","n":["Basilia Sanchez Diaz","Ramiro Cruz Lopez","Epifania Diaz De Hara"],"a":3,"k":0},"2":{"f":"Familia Cruz Damas","n":["Jeú Cruz Lopez","Candelaria Damas Damian","Omar Cruz Damas"],"a":3,"k":0},"3":{"f":"Familia Cruz Reyes","n":["Emanuel Cruz Damas","Yenni Reyes León","Mateo Cruz"],"a":2,"k":1},"4":{"f":"Familia Cruz Arias","n":["Josúe Cruz Damas","Viridiana Arias Cruz","Jorge Cruz Arias","Alberto Cruz Arias"],"a":2,"k":2},"5":{"f":"Misael Perez Y Daniela Solis","n":[],"a":2,"k":0},"6":{"f":"Fany Cruz Sanchez","n":[],"a":2,"k":0},"7":{"f":"Familia Chi Ortiz","n":["Carmen Chi Pech","Celia Ortiz De Hara","Rebeca Chi Ortiz"],"a":3,"k":0},"8":{"f":"Familia Chi Lopez","n":["Andres Chi Ortiz","Jenni Lopez","Jose Chi Lopez","Angel Chi Lopez"],"a":2,"k":2},"9":{"f":"Familia Aguirre Chi","n":["Juan Aguirre","Raquel Chi","Sherlyn Sánchez Chi","Eliana Sánchez Chi"],"a":3,"k":1},"10":{"f":"Familia Cabrera Sánchez","n":["David Cabrera","Laura Sánchez","Itzel Sánchez","David Cabrera"],"a":3,"k":2},"11":{"f":"Familia Cabrera Ortiz","n":["Sara Cabrera","Jenifer Gonzales Cabrera"],"a":2,"k":0},"12":{"f":"Emiliana Ortiz De Hara","n":[],"a":1,"k":0},"13":{"f":"Familia Ruiz Cruz","n":["Karina Cruz Lopez","Gabriel Ruiz","Adriel Ruiz Cruz"],"a":4,"k":0},"14":{"f":"Familia Granda Cruz","n":["Fidel Granda","Domitila Cruz","Sofia Granda","Melissa Granda"],"a":2,"k":2},"15":{"f":"Clara Cruz Lopez y Jeu Cruz Ramirez","n":[],"a":2,"k":0},"16":{"f":"Familia García Sanchez","n":["Elmer García","Veronia Sanchez","Monserrat García Sanchez"],"a":2,"k":1},"17":{"f":"Fausto Mosqueda Sanchez, Evelio Mosqueda Sanchez y Andres Mosqueda Sánchez","n":[],"a":3,"k":0},"18":{"f":"Familia Jauregui Bolón","n":["Sergio Jauregui","Elena Bolón"],"a":2,"k":0},"19":{"f":"Familia Chavez Naranjo","n":["Jhair Chavez","Valeria Naranjo","Valentina Chavez"],"a":2,"k":1},"20":{"f":"Familia Correa Flores","n":["Felix Correa","Yajaira Flores","Ashley Correa","Dana Correa","Heidi Correa"],"a":5,"k":0},"21":{"f":"Familia Salabarria Zamora","n":["Sergio Salabarria","Maydeli Zamora","Natalia Maldonado"],"a":3,"k":0},"22":{"f":"Familia Carrillo Jimenez","n":["Emeris Carrillo","Anette Carrillo"],"a":2,"k":0},"23":{"f":"Familia Arias Diaz","n":["Alberto Arias","Ana Diaz","Ana Arias","Alan Arias"],"a":4,"k":0},"24":{"f":"Familia Cornelio Baeza","n":["Abenamar Cornelio","Mireyda Baeza","Abdiel Cornelio","Matias Cornelio"],"a":4,"k":0},"25":{"f":"Familia Avila Guzman","n":["Gabriel Avila","Carmen Guzman"],"a":2,"k":0},"26":{"f":"Familia Aragón Cruz","n":["Mario Aragón","Mercedes Cruz","Maricarmen Cruz","Giovanna Cruz"],"a":4,"k":0},"27":{"f":"Familia Cruz Rosado","n":["Ruben Cruz","Zenaida Rosado","Leslie Cruz","Alejandra Cruz","Mayra Cruz","Romina"],"a":4,"k":1},"28":{"f":"Eduardo Gomez Rejón","n":["Eduardo Gomez","Acompañante"],"a":2,"k":0},"29":{"f":"Domitila Lopez Hernandez","n":[],"a":1,"k":0},"30":{"f":"Familia Benítez Méndez","n":["Margarita Méndez Moha","Juan Bénitez Martínez"],"a":2,"k":0},"31":{"f":"Kevín Benítez Méndez Y Diana Karley Léon Lopez","n":[],"a":2,"k":0},"32":{"f":"Dora Martínez Lopez","n":[],"a":1,"k":0},"33":{"f":"Familia Méndez Moha","n":["Elvia Moha García","Martha Méndez Moha","Yumara Méndez Moha"],"a":3,"k":0},"34":{"f":"Familia Méndez López","n":["Daniel Méndez Moha","RosaVictoria López Martinez","Ammi Méndez Lopez"],"a":3,"k":0},"35":{"f":"Familia Méndez Cruz","n":["Daniel Esteban Méndez Moha","Marina Cruz Martinez","Dania Méndez Cruz","Kailani Méndez Cruz"],"a":3,"k":1},"36":{"f":"Familia Méndez Cordova","n":["Oseas Méndez Moha","Landy Patricia Cordova Martinez","Alexa Méndez Cordova","Michelle Méndez Cordova","Ricardo Quintero"],"a":5,"k":0},"37":{"f":"Familia Cruz Martinez","n":["Leonor Martinez","Jorge Cruz"],"a":2,"k":0},"38":{"f":"Lucero Martinez Hernandez","n":[],"a":1,"k":0},"39":{"f":"Familia Renteria Benítez","n":["Doraluz Benítez","Eduardo Renteria","Caleb Rentería","Josue Rentería"],"a":4,"k":0},"40":{"f":"Familia Carrillo Bénitez","n":["Carlos Carrillo","Aura Benítez"],"a":2,"k":0},"41":{"f":"Familia Tosca Benítez","n":["Roselia Benítez Martínez","Daniel Tosca López"],"a":2,"k":0},"42":{"f":"Familia Benítez De La Cruz","n":["Adrian Benítez","Margarita De la Cruz"],"a":2,"k":0},"43":{"f":"Familia Contreras Gonzales","n":["Karla Gonzales","Ezequiel Contreras","Ashley Contreras","Camila Contreras","Iker Contreras","Itzia Contreras"],"a":5,"k":1},"44":{"f":"Familia Escamilla Izquierdo","n":["Araceli Izquierdo","Otoniel Escamilla","Ashley Escamilla","Eduardo Escamilla"],"a":4,"k":0},"45":{"f":"Yareli Hernandez Izquierdo","n":[],"a":1,"k":1},"46":{"f":"Argentina Sastré Ovando","n":[],"a":1,"k":0},"47":{"f":"Familia Hernandez Izquierdo","n":["Griselda Izquierdo","Karen Hernandez Izquierdo"],"a":2,"k":0},"48":{"f":"Familia Hernandez Pérez","n":["Yair Hernandez","Daniela Perez","Axel Hernandez Perez"],"a":2,"k":1},"49":{"f":"Familia Pereyra Guillen","n":["Raul Pereyra","Sonia Guillen","Ammi Pereyra","Xaris Pereyra","Raul Pereyra Guillen"],"a":5,"k":0},"50":{"f":"Familia Gómez Cerino","n":["Isela Cerino","Daniel Gómez","Marjorie Gómez Cerino"],"a":2,"k":1},"51":{"f":"Eleazar Cerino Benítez","n":["Eleazar Cerino","Acompañante"],"a":2,"k":0},"52":{"f":"Familia Vazquez Ramos","n":["Marco Vazquez Ribon","Rocio Ramos","Marco Vazquez Ramos","Jatniel Vazquez Ramos"],"a":2,"k":2},"53":{"f":"Familia Gonzáles Martínez","n":["Oscar González","Monica Martínez","Leandro Gonzales Martínez"],"a":2,"k":1},"54":{"f":"Rosa María Martínez López","n":[],"a":1,"k":1},"55":{"f":"Familia Léon Almeida","n":["Pastor Guztavo Léon","Nelsy Almeida","Emiliano Léon"],"a":2,"k":1},"56":{"f":"Familia De Los Santos Ek","n":["Pastor Eder de los Santos","Suny Sugely Ek","Eder De los Santos","Leandro De Los Santos","Andre De los Santos"],"a":5,"k":0},"57":{"f":"Yolimer Moreno Montero","n":[],"a":1,"k":0},"58":{"f":"Fernanda Victoria Rodríguez Huerta","n":[],"a":1,"k":0},"59":{"f":"Matilde Cama Sánchez","n":[],"a":1,"k":0},"60":{"f":"Janai Reyes Silva","n":[],"a":1,"k":0},"61":{"f":"Karen Benites Rosado","n":[],"a":1,"k":0},"62":{"f":"Aldo Liam Chavez Trinidad","n":[],"a":1,"k":0},"63":{"f":"Rocio Matus Narváez","n":[],"a":1,"k":0},"64":{"f":"Yalexi Aguilar Sánchez","n":[],"a":1,"k":1},"65":{"f":"Angel Ramirez","n":[],"a":1,"k":0},"66":{"f":"Raquel Cáliz Ocaña","n":[],"a":1,"k":0},"67":{"f":"Familia Gomez Pretelin","n":["Pastor Azael Gómez","Beldy Pretelin","Gillbert Gómez","Betzy Gómez","Katerin Gómez"],"a":2,"k":3},"68":{"f":"Sandra Luz Contrera Martínez","n":[],"a":2,"k":0},"69":{"f":"Familia Guillen Martinez","n":["Josué Guillen","Rosa Martinez","Xennia Gillen"],"a":3,"k":0},"70":{"f":"Esteban Camacho García","n":[],"a":1,"k":0},"71":{"f":"Familia Hernandez Izquierdo","n":["Jene Izquierdo","Manuel Hernandez","Alvaro Hernandez","Addy Yamili Hernandez"],"a":4,"k":0},"72":{"f":"Karime Ovando Yepez","n":[],"a":1,"k":0},"73":{"f":"Familia Hernandez Nuñez","n":["Pastor Raquel Hernandez","Claudia Nuñez","Alexa Hernandez","Alexis Hernandez"],"a":4,"k":0},"74":{"f":"Pastor Eduardo Palafox Y Esposa","n":[],"a":2,"k":0},"75":{"f":"Familia Sánchez Ramírez","n":["Litzeli Ramírez Ovando y","Carlos Sánchez"],"a":2,"k":0},"76":{"f":"Hector Y Génesis","n":[],"a":2,"k":0}};
 
 // Calendario: abril 2027 inicia en jueves
 $('cal').innerHTML="<div></div>".repeat(4)+Array.from({length:30},(_,i)=>`<div class="cd${i===17?' hl':''}">${i+1}</div>`).join('');
@@ -461,18 +467,29 @@ document.querySelectorAll('iframe[data-src]').forEach(f=>lazy.observe(f));
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');rv.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.r,.stg,.orn').forEach(el=>rv.observe(el));
 
-// ===== INVITADO =====
+// ===== INVITADO (pase nominal por ?id=N) =====
 let gid="",ginv="";
-function renderGuest(inv,pases,nombres){
- ginv=inv||"";
- if(pases){$('pase').style.display='block';$('gN').textContent=inv||"Pase especial";$('gP').textContent=pases}
- if(nombres&&nombres.length){
-  $('dyn').innerHTML=`<span class="lbl" style="margin-bottom:6px">Selecciona quiénes asisten</span>`+nombres.map((n,i)=>`<div class="gr"><span class="nx">${n.trim().replace(/</g,'&lt;')}</span><div><label><input type="radio" name="a${i}" value="Sí"> Sí</label><label><input type="radio" name="a${i}" value="No"> No</label></div></div>`).join('');
-  $('gen').style.display='none'}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const plural=(n,s,p)=>n+' '+(n===1?s:p);
+function renderGuest(g){
+ ginv=g.f;
+ const tot=g.a+g.k;
+ $('pase').style.display='block';
+ $('gN').textContent=g.f;
+ $('gP').textContent=tot;
+ const d=[];if(g.a)d.push(plural(g.a,'adulto','adultos'));if(g.k)d.push(plural(g.k,'niño','niños'));
+ $('gD').textContent=d.join(' · ');
+ if(g.n&&g.n.length){
+  $('dyn').innerHTML=`<span class="lbl" style="margin-bottom:6px">Selecciona quiénes asisten</span>`+g.n.map((n,i)=>`<div class="gr"><span class="nx">${esc(n)}</span><div><label><input type="radio" name="a${i}" value="Sí"> Sí</label><label><input type="radio" name="a${i}" value="No"> No</label></div></div>`).join('');
+  $('gen').style.display='none';
+ }else{
+  // sin lista de integrantes: se confirma con el formulario general, con el nombre ya escrito
+  $('rN').value=g.f;
+ }
 }
-const q=new URLSearchParams(location.search);gid=q.get('id')||"";
-const local=()=>{const n=q.get('nombres');renderGuest(q.get('invitado'),q.get('pases')||q.get('p'),n?n.split(','):[])};
-if(gid&&SCRIPT_URL)fetch(SCRIPT_URL+"?id="+encodeURIComponent(gid)).then(r=>r.json()).then(g=>g&&g.ok?renderGuest(g.inv,g.pases,g.nombres):local()).catch(local);else local();
+const q=new URLSearchParams(location.search);
+gid=(q.get('id')||"").trim();
+if(gid&&GUESTS[gid])renderGuest(GUESTS[gid]);
 
 // ===== CUENTA REGRESIVA =====
 const T=setInterval(()=>{const d=FECHA-Date.now();
